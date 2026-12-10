@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="GameLab6/GameLab6.csproj" />
+  <Project Path="GameLab6.Tests/GameLab6.Tests.csproj" />
+</Solution>
