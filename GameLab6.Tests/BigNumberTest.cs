@@ -4,12 +4,9 @@ using NUnit.Framework;
 
 namespace GameLab6.Tests
 {
-    // Задание №3. Тесты для BigNumber из Лабы 2.
-    // Результаты сравниваются через ToString(), потому что у BigNumber нет своего Equals.
     [TestFixture]
     public class BigNumberTest
     {
-        // ---------- Сложение ----------
 
         [TestCase("2", "3", "5")]
         [TestCase("0", "0", "0")]
@@ -23,8 +20,6 @@ namespace GameLab6.Tests
             Assert.AreEqual(expected, result.ToString());
         }
 
-        // ---------- Вычитание ----------
-
         [TestCase("5", "3", "2")]
         [TestCase("1234", "1234", "0")]                             // одинаковые числа
         [TestCase("3712117", "1911900", "1800217")]                 // заём через два разряда подряд
@@ -35,7 +30,6 @@ namespace GameLab6.Tests
             Assert.AreEqual(expected, result.ToString());
         }
 
-        // В Лабе 2 отрицательный результат запрещён: вместо него выбрасывается исключение.
         [TestCase("3", "5")]
         [TestCase("999", "1000")]
         public void SubTest_ThrowsOnNegativeResult(string a, string b)
@@ -45,8 +39,6 @@ namespace GameLab6.Tests
             var exception = Assert.Throws<InvalidOperationException>(() => { var r = n1 - n2; });
             Assert.That(exception!.Message, Is.EqualTo("Результат вычитания не может быть отрицательным."));
         }
-
-        // ---------- Умножение (второй множитель в Лабе 2 имеет тип double) ----------
 
         [TestCase("7135654", 23, "164120042")]                      // перенос через все разряды
         [TestCase("999", 999, "998001")]                            // перенос в новый разряд
@@ -67,8 +59,6 @@ namespace GameLab6.Tests
             Assert.That(exception!.Message, Is.EqualTo("Множитель не должен быть отрицательным."));
         }
 
-        // ---------- Деление ----------
-
         [TestCase("10014217", 3, "3338072")]                        // остаток переходит между разрядами
         [TestCase("1000000", 1000, "1000")]                         // делится нацело
         [TestCase("100", 3, "33")]                                  // последний остаток отбрасывается
@@ -88,8 +78,6 @@ namespace GameLab6.Tests
             Assert.That(exception!.Message, Is.EqualTo("Деление на ноль или отрицательное число."));
         }
 
-        // ---------- Создание числа и сравнение ----------
-
         [TestCase("000123", "123")]
         [TestCase("1 000 000", "1000000")]
         [TestCase("", "0")]
@@ -106,8 +94,6 @@ namespace GameLab6.Tests
             Assert.That(exception!.Message, Is.EqualTo("Строка должна содержать только цифры."));
         }
 
-        // Показывает, почему нельзя сравнивать объекты напрямую:
-        // числа одинаковые, но это два разных объекта в памяти.
         [Test]
         public void EqualNumbers_AreDifferentObjects()
         {

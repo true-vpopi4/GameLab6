@@ -4,7 +4,6 @@ using GameLab2;
 
 namespace GameLab6
 {
-    // Небольшая демонстрация. Настоящая проверка кода находится в проекте GameLab6.Tests.
     internal class Program
     {
         static void Main()
